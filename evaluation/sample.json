@@ -1,0 +1,22 @@
+{
+  "development": {
+    "SYN-000029": "Routine three-year record with no listed cases",
+    "SYN-000286": "Example in the brief with a financial-year gap, pending defendant claims and a judgment",
+    "SYN-000302": "No financial statements and no listed cases",
+    "SYN-000545": "Winding-up status, a historical audit exception and multiple active defendant matters"
+  },
+  "review": {
+    "SYN-000067": "Latest after-tax loss and operating cash outflow",
+    "SYN-000165": "One settled case where the company was plaintiff",
+    "SYN-000217": "Malay activity and a historical disclaimer of audit opinion",
+    "SYN-000267": "Pending plaintiff case among five plaintiff cases",
+    "SYN-000397": "Missing middle financial year and several defendant cases with different statuses",
+    "SYN-000451": "Malay activity, a loss and opposite roles in the two closed cases",
+    "SYN-000640": "Judgments in both roles and a pending plaintiff case",
+    "SYN-000802": "Only one year of financials and a recorded loss",
+    "SYN-001203": "No financial statements, a corporate shareholder and one settled plaintiff case",
+    "SYN-001212": "Winding-up status, pending claims and judgments",
+    "SYN-001389": "Several pending defendant cases with a large mix of closed cases",
+    "SYN-001457": "Routine profitable record with one corporate shareholder and no cases"
+  }
+}

@@ -1,5 +1,40 @@
 # DS Take-Home: Company Summaries
 
+## Run this solution
+
+The viewer can compare two saved versions for 16 companies. `v1-baseline` asks the model to summarize the full record. `v2-evidence` uses the model to select a review point from facts extracted by Python. The [case study](CASE_STUDY.md) explains which records were selected and how the summaries were checked.
+
+### Open the viewer
+
+From the repository root, start Docker Desktop and run:
+
+~~~sh
+docker compose up -d --wait
+~~~
+
+Open [the viewer](http://127.0.0.1:8000), select company `SYN-000286`, and select `v1-baseline` and `v2-evidence` in the two version menus. The viewer reads the saved files in `summaries/`. It can show either version without an Ollama installation. If port 8000 is in use, set `APP_PORT` to a free port before starting Compose. In PowerShell use `$env:APP_PORT = "8010"` and then open [port 8010](http://127.0.0.1:8010).
+
+### Verify or regenerate the summaries
+
+Run these commands to install the locked dependencies and reproduce the reported scores from the saved summaries and review notes:
+
+~~~sh
+uv sync --locked
+uv run --locked python -m company_summary.evaluate
+~~~
+
+To generate fresh responses, start [Ollama](https://docs.ollama.com/windows) so its API is listening on `127.0.0.1:11434`. Then run:
+
+~~~sh
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+uv run --locked python -m company_summary.generate v1-baseline --output-root .local-tools/reproduction
+uv run --locked python -m company_summary.generate v2-evidence --output-root .local-tools/reproduction
+~~~
+
+Each command writes the raw model responses to `runs/` and the viewer files to `summaries/` under that output directory. An interrupted run can resume from saved responses by repeating the same command. Use `--split development` to try the first four companies. To see a regenerated version in the viewer, copy its JSONL file to the repository's `summaries/` directory under a new filename and refresh. Review scores apply to the submitted versions.
+
+## Original assessment brief
+
 **tl;dr:** Build a system that writes a short summary of a company, then write a case study on how you built it and how you know it works. We give you 50 companies, and you can use all of them or just a sample. Plan for 6 to 8 hours, ideally over a weekend. Free LLM APIs are all you need.
 
 **Who it's for:** early-career data scientists with 0 to 2 years of experience. Fresh graduates are very welcome.
